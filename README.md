@@ -340,10 +340,10 @@ flowchart TD
 | `/autoresearch:plan` | Interactive wizard: Goal → Scope → Metric → Verify |
 | `/autoresearch:security` | Autonomous security audit (STRIDE + OWASP Top 10 + red-team personas) |
 
-Chain with Claude Code's `/loop` for bounded runs:
+Add `--iterations N` for bounded runs:
 
 ```
-/loop 25 /autoresearch reduce bundle size below 200KB
+/autoresearch --iterations 25 reduce bundle size below 200KB
 ```
 
 ---

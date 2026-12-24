@@ -1,7 +1,7 @@
 ---
 name: autoresearch
-description: Autonomous Goal-directed Iteration. Apply Karpathy's autoresearch principles to ANY task. Loops autonomously — modify, verify, keep/discard, repeat. Supports optional loop count via Claude Code's /loop command. Invoking /autoresearch <free-form goal> builds a real-data benchmark harness, captures a baseline, and iterates with a regression gate until the goal is hit.
-version: 1.0.4
+description: Autonomous Goal-directed Iteration. Apply Karpathy's autoresearch principles to ANY task. Loops autonomously — modify, verify, keep/discard, repeat. Supports optional loop count via --iterations N. Invoking /autoresearch <free-form goal> builds a real-data benchmark harness, captures a baseline, and iterates with a regression gate until the goal is hit.
+version: 1.0.5
 ---
 
 # Claude Autoresearch — Autonomous Goal-directed Iteration
@@ -168,9 +168,9 @@ After the wizard completes, the user gets a ready-to-paste `/autoresearch` invoc
 
 ## Optional: Controlled Loop Count
 
-By default, autoresearch loops **forever** until manually interrupted. However, users can optionally specify a **loop count** to limit iterations using Claude Code's built-in `/loop` command.
+By default, autoresearch loops **forever** until manually interrupted. However, users can optionally specify a **loop count** to limit iterations with `--iterations N`. The flag is not part of the goal: remove it before parsing the goal.
 
-> **Requires:** Claude Code v1.0.32+ (the `/loop` command was introduced in this version)
+> **Note:** Claude Code's built-in `/loop` does not set a count. It repeats a prompt on a time interval (`/loop 30m ...`).
 
 ### Usage
 
@@ -182,21 +182,21 @@ Goal: Increase test coverage to 90%
 
 **Bounded (N iterations):**
 ```
-/loop 25 /autoresearch
+/autoresearch --iterations 25
 Goal: Increase test coverage to 90%
 ```
 
-This chains `/autoresearch` with `/loop 25`, running exactly 25 iteration cycles. After 25 iterations, Claude stops and prints a final summary.
+This runs exactly 25 iteration cycles. After 25 iterations, Claude stops and prints a final summary.
 
 ### When to Use Bounded Loops
 
 | Scenario | Recommendation |
 |----------|---------------|
 | Run overnight, review in morning | Unlimited (default) |
-| Quick 30-min improvement session | `/loop 10 /autoresearch` |
-| Targeted fix with known scope | `/loop 5 /autoresearch` |
-| Exploratory — see if approach works | `/loop 15 /autoresearch` |
-| CI/CD pipeline integration | `/loop N /autoresearch` (set N based on time budget) |
+| Quick 30-min improvement session | `/autoresearch --iterations 10` |
+| Targeted fix with known scope | `/autoresearch --iterations 5` |
+| Exploratory — see if approach works | `/autoresearch --iterations 15` |
+| CI/CD pipeline integration | `/autoresearch --iterations N` (set N based on time budget) |
 
 ### Behavior with Loop Count
 
