@@ -19,7 +19,7 @@ Works with both unbounded and bounded modes:
 /autoresearch:security
 
 # Bounded — run exactly N security sweep iterations
-/loop 10 /autoresearch:security
+/autoresearch:security --iterations 10
 
 # With target scope
 /autoresearch:security
@@ -245,7 +245,7 @@ iteration	vector	severity	owasp	stride	confidence	location	description
 #### Phase 6: Repeat
 
 - **Unbounded:** Keep finding vulnerabilities. Never stop. Never ask.
-- **Bounded (/loop N):** After N iterations, generate final report and stop.
+- **Bounded (`--iterations N`):** After N iterations, generate final report and stop.
 - **Coverage tracking:** Every 5 iterations, print coverage summary.
 
 ### Coverage Summary Format
@@ -457,7 +457,7 @@ Never report a finding without proof. For each vulnerability:
 4. Show the impact (data leaked, access gained, etc.)
 
 ### Multi-Agent Attack Collaboration
-When using `/loop`, each iteration should build on prior findings:
+Each iteration should build on prior findings:
 - Iteration 1 finds open endpoint → Iteration 2 chains with IDOR
 - Iteration 3 finds missing rate limit → Iteration 4 tests brute force feasibility
 - Findings compound. Each iteration reads past findings for chaining opportunities.
@@ -500,6 +500,18 @@ This incentivizes the loop to cover ALL categories before going deep on any one.
 
 ## Flags & Modes
 
+### `--iterations N` — Bounded Mode (v1.0.5)
+
+Run exactly N iterations of the security loop, then generate the final report and stop. Without this flag the loop is unbounded.
+
+```
+/autoresearch:security --iterations 10
+```
+
+- N is a whole number, 1 or higher. For anything else, print the usage and stop before the audit.
+- With `--fix`, N limits the audit only. The fix loop has its own limit of 3 attempts per finding.
+- Claude Code's `/loop` does not set a count: it repeats a prompt on a time interval.
+
 ### `--diff` — Delta Mode (v1.0.3)
 
 Only audit files changed since the last audit. Reads the most recent `security/` subfolder to establish what was already tested.
@@ -539,7 +551,7 @@ If no previous audit folder exists, `--diff` falls back to full audit with a war
 
 ### `--fail-on` — Severity Threshold Gate (v1.0.3)
 
-Exit with non-zero code if findings meet or exceed a severity threshold. Designed for CI/CD blocking.
+Write a result file that says whether findings meet or exceed a severity threshold. Designed for CI/CD blocking.
 
 ```
 /autoresearch:security --fail-on critical
@@ -555,16 +567,21 @@ Exit with non-zero code if findings meet or exceed a severity threshold. Designe
 
 **Behavior:**
 - Runs the full audit normally
-- After generating the report, checks findings against threshold
-- If threshold met: prints `SECURITY GATE FAILED: {N} findings at {severity} or above` and exits non-zero
-- If threshold not met: prints `SECURITY GATE PASSED` and exits 0
+- After generating the report (and after the fixes with `--fix`), checks findings against threshold
+- Writes the result to `gate-result.txt` in this run's `security/` subfolder and prints it. The first line is exactly:
+  - If threshold met: `SECURITY GATE FAILED: {N} findings at {severity} or above`
+  - If threshold not met: `SECURITY GATE PASSED`
+  - If the audit could not be completed: `SECURITY GATE FAILED: audit incomplete`
+- A prompt cannot set the exit code of `claude -p`, so a CI step has to read the file and fail the job
 
 **CI/CD usage:**
 ```bash
-# In GitHub Actions or CI scripts
-/loop 10 /autoresearch:security --fail-on critical
+# In GitHub Actions or CI scripts, after `/autoresearch:security --iterations 10 --fail-on critical`
+head -n 1 security/{run_folder}/gate-result.txt | grep -qx 'SECURITY GATE PASSED'
 # Exit code 1 if any Critical findings → blocks the pipeline
 ```
+
+The [GitHub Action template](#cicd-github-action-template) below does this for the current run's folder.
 
 ### `--fix` — Auto-Remediation Mode (v1.0.3)
 
@@ -572,7 +589,7 @@ After completing the audit, switches to standard autoresearch modify→verify lo
 
 ```
 /autoresearch:security --fix
-/loop 10 /autoresearch:security --fix
+/autoresearch:security --iterations 10 --fix
 ```
 
 **How it works:**
@@ -613,17 +630,17 @@ Flags can be combined:
 
 ```
 # Delta audit + auto-fix critical/high + block on remaining criticals
-/loop 15 /autoresearch:security --diff --fix --fail-on critical
+/autoresearch:security --iterations 15 --diff --fix --fail-on critical
 
 # Quick delta check in CI
-/loop 5 /autoresearch:security --diff --fail-on high
+/autoresearch:security --iterations 5 --diff --fail-on high
 ```
 
 **Execution order when combined:**
 1. `--diff` narrows scope
 2. Security audit runs (with narrowed scope if `--diff`)
 3. `--fix` runs remediation loop on confirmed Critical/High
-4. `--fail-on` checks remaining (unfixed) findings against threshold
+4. `--fail-on` checks remaining (unfixed) findings against threshold and writes `gate-result.txt`
 
 ### CI/CD GitHub Action Template
 
@@ -668,20 +685,24 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
 
       - name: Install Autoresearch Skill
-        run: |
-          git clone https://github.com/uditgoenka/autoresearch.git /tmp/autoresearch
-          cp -r /tmp/autoresearch/skills/autoresearch .claude/skills/autoresearch
+        run: git clone --depth 1 https://github.com/Muminur/autoresearch-skill-Andrej-Karpathy.git "$RUNNER_TEMP/autoresearch"
 
       - name: Run Security Audit
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          # Results of older, committed audits must not count for this run
+          rm -f security/*/gate-result.txt
           # Delta mode on PRs, full audit on schedule
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            claude -p "/loop 5 /autoresearch:security --diff --fail-on critical"
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            flags="--iterations 5 --diff --fail-on critical"
           else
-            claude -p "/loop 15 /autoresearch:security --fail-on high"
+            flags="--iterations 15 --fail-on high"
           fi
+          claude -p "/autoresearch:security $flags" \
+            --plugin-dir "$RUNNER_TEMP/autoresearch" \
+            --permission-mode acceptEdits \
+            --allowedTools "Bash(git diff *)" "Bash(git log *)" "Bash(npm audit *)"
 
       - name: Upload Security Report
         if: always()
@@ -697,11 +718,13 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const glob = require('glob');
-            const overviews = glob.sync('security/*/overview.md');
-            if (overviews.length > 0) {
-              const latest = overviews.sort().pop();
-              const content = fs.readFileSync(latest, 'utf-8');
+            // Only this run's folder has a gate-result.txt, the audit step deleted older ones
+            const audits = fs.existsSync('security')
+              ? fs.readdirSync('security').filter(dir => fs.existsSync(`security/${dir}/gate-result.txt`))
+              : [];
+            if (audits.length > 0) {
+              const latest = audits.sort().pop();
+              const content = fs.readFileSync(`security/${latest}/overview.md`, 'utf-8');
               const summary = content.split('## Summary')[1]?.split('##')[0] || 'See full report in artifacts.';
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
@@ -710,6 +733,14 @@ jobs:
                 body: `## 🔒 Security Audit Results\n\n${summary}\n\n> Full report available in workflow artifacts.`
               });
             }
+
+      - name: Check Security Gate
+        run: |
+          # Fails unless this run wrote exactly one result and it is PASSED
+          results=(security/*/gate-result.txt)
+          result=$(head -n 1 "${results[0]}" || true)
+          echo "Result: ${result:-no gate-result.txt from this run}"
+          [ "${#results[@]}" -eq 1 ] && [ "$result" = "SECURITY GATE PASSED" ]
 ```
 
 **The template is generated ONCE** — after initial creation, it's the user's file to customize.
@@ -804,6 +835,7 @@ Every `/autoresearch:security` run creates a dedicated folder inside a `security
     │   ├── owasp-coverage.md              ← OWASP Top 10 coverage matrix + per-category results
     │   ├── dependency-audit.md            ← npm audit / pip audit / go vuln results
     │   ├── recommendations.md             ← Prioritized mitigations with code snippets
+    │   ├── gate-result.txt                ← Pass/fail for CI (only with --fail-on)
     │   └── security-audit-results.tsv     ← Iteration log (every vector tested)
     │
     ├── 260320-1430-auth-api-focused-audit/
@@ -958,6 +990,7 @@ jwt.verify(token, secret, { algorithms: ['HS256'] });
    - `dependency-audit.md` (tool output)
    - `recommendations.md` (prioritized mitigations)
    - `overview.md` (executive summary — written LAST, links to all other files)
+   - `gate-result.txt` (only with `--fail-on`, after `overview.md`)
 
 5. Print the folder path to the user:
    ```

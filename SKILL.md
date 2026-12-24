@@ -84,9 +84,10 @@ Load: `references/security-workflow.md` for full protocol.
 
 | Flag | Purpose |
 |------|---------|
+| `--iterations N` | Bounded mode — run exactly N audit iterations, then report and stop |
 | `--diff` | Delta mode — only audit files changed since last audit |
 | `--fix` | After audit, auto-fix confirmed Critical/High findings using autoresearch loop |
-| `--fail-on {severity}` | Exit non-zero if findings meet threshold (for CI/CD gating) |
+| `--fail-on {severity}` | Write `gate-result.txt` with PASSED or FAILED for the threshold (a CI step reads it and sets the exit code) |
 
 **Usage:**
 ```
@@ -94,7 +95,7 @@ Load: `references/security-workflow.md` for full protocol.
 /autoresearch:security
 
 # Bounded — exactly 10 security sweep iterations
-/loop 10 /autoresearch:security
+/autoresearch:security --iterations 10
 
 # With focused scope
 /autoresearch:security
@@ -105,13 +106,13 @@ Focus: authentication and authorization flows
 /autoresearch:security --diff
 
 # Auto-fix confirmed Critical/High findings after audit
-/loop 15 /autoresearch:security --fix
+/autoresearch:security --iterations 15 --fix
 
 # CI/CD gate — fail pipeline if any Critical findings
-/loop 10 /autoresearch:security --fail-on critical
+/autoresearch:security --iterations 10 --fail-on critical
 
 # Combined — delta audit + fix + gate
-/loop 15 /autoresearch:security --diff --fix --fail-on critical
+/autoresearch:security --iterations 15 --diff --fix --fail-on critical
 ```
 
 **Inspired by:**
