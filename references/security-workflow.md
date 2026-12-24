@@ -720,14 +720,17 @@ jobs:
       # Runs git and npm here, without the API key, so that the audit needs no shell
       - name: Prepare Audit Input
         run: |
-          # A PR can commit a fake audit or result, so nothing in security/ is kept
-          rm -rf security
+          # A PR can commit a fake audit, a fake result or a link, so earlier audits are removed
+          if [ -L security ]; then rm security; fi
+          rm -rf security/ci-input security/[0-9]*-[0-9]*-* security/*/gate-result.txt
           mkdir -p security/ci-input
           { date +%y%m%d-%H%M; git rev-parse HEAD; } > security/ci-input/run.txt
-          npm audit --json > security/ci-input/npm-audit.json || true  # Fails when it finds something
+          # The registry is set here because the .npmrc of a PR can name another one
+          npm audit --json --registry=https://registry.npmjs.org > security/ci-input/npm-audit.json || true  # Fails when it finds something
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             git diff --name-only "origin/$GITHUB_BASE_REF...HEAD" > security/ci-input/changed-files.txt
-            git diff "origin/$GITHUB_BASE_REF...HEAD" > security/ci-input/changes.diff
+            # --text: the .gitattributes of a PR can hide a change as binary
+            git diff --text "origin/$GITHUB_BASE_REF...HEAD" > security/ci-input/changes.diff
           fi
 
       - name: Run Security Audit
