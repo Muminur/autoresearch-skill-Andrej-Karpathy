@@ -6,8 +6,8 @@
 
 *Inspired by [Andrej Karpathy's autoresearch](https://github.com/karpathy/autoresearch) — extended into a universal, real-data benchmark-driven workflow for any engineering task.*
 
-[![Version](https://img.shields.io/badge/version-1.0.4-blue.svg)](./SKILL.md)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-v1.0.32%2B-8A2BE2.svg)](https://docs.claude.com/en/docs/claude-code)
+[![Version](https://img.shields.io/badge/version-1.0.5-blue.svg)](./SKILL.md)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-tested%20on%202.1.358-8A2BE2.svg)](https://docs.claude.com/en/docs/claude-code)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Karpathy](https://img.shields.io/badge/inspired%20by-karpathy-FF6F00.svg)](https://github.com/karpathy/autoresearch)
 [![Status](https://img.shields.io/badge/status-production--ready-brightgreen.svg)](#)
@@ -103,13 +103,23 @@ Install once under `~/.claude/skills/autoresearch/` and invoke `/autoresearch <g
 # Clone into your Claude Code skills directory
 git clone https://github.com/Muminur/autoresearch-skill-Andrej-Karpathy.git \
   ~/.claude/skills/autoresearch
+
+# Add /autoresearch-security, another name for /autoresearch:security
+cp -r ~/.claude/skills/autoresearch/aliases/autoresearch-security ~/.claude/skills/
 ```
 
 On Windows:
 ```powershell
 git clone https://github.com/Muminur/autoresearch-skill-Andrej-Karpathy.git `
   "$env:USERPROFILE\.claude\skills\autoresearch"
+
+Copy-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\autoresearch\aliases\autoresearch-security" `
+  "$env:USERPROFILE\.claude\skills\"
 ```
+
+Then start a new Claude Code session. It registers `/autoresearch`, `/autoresearch:plan` and `/autoresearch:security`, and `/autoresearch-security` from the copy step. To update an older install, run `git pull` in the cloned folder, repeat the copy step and start a new session.
+
+> 💡 **Project-level install** — a clone in `.claude/skills/autoresearch/` of a project loads its subcommands only after you trust the workspace. With `claude -p`, for example in CI, pass `--plugin-dir <path to the clone>` instead.
 
 ### 2. Invoke
 
@@ -479,6 +489,14 @@ autoresearch/
 ├── SKILL.md                             # Entry point read by Claude Code
 ├── README.md                            # This file
 ├── LICENSE                              # MIT
+├── .claude-plugin/plugin.json           # Makes Claude Code register the subcommands
+├── skills/
+│   ├── plan/SKILL.md                    # /autoresearch:plan command
+│   └── security/SKILL.md                # /autoresearch:security command
+├── aliases/
+│   └── autoresearch-security/SKILL.md   # /autoresearch-security, copied at install
+├── tests/test-commands.sh               # Checks that the commands register
+├── .github/workflows/ci.yml             # Runs the test on every pull request
 └── references/
     ├── core-principles.md               # 7 generalisable Karpathy principles
     ├── autonomous-loop-protocol.md      # Phase-by-phase loop rules
