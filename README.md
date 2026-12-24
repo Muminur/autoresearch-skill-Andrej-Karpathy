@@ -117,7 +117,8 @@ Copy-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\autoresearch\aliases\
   "$env:USERPROFILE\.claude\skills\"
 ```
 
-Then start a new Claude Code session. It registers `/autoresearch`, `/autoresearch:plan` and `/autoresearch:security`, and `/autoresearch-security` from the copy step. To update an older install, run `git pull` in the cloned folder, repeat the copy step and start a new session.
+Then start a new Claude Code session. It registers `/autoresearch`, `/autoresearch:plan` and `/autoresearch:security`, and `/autoresearch-security` from the copy step. 
+**Already installed?** Run `git pull` in `~/.claude/skills/autoresearch`, then the copy step above, then start a new session. Without the copy step, everything except `/autoresearch-security` works.
 
 > 💡 **Project-level install** — a clone in `.claude/skills/autoresearch/` of a project loads its subcommands only after you trust the workspace. With `claude -p`, for example in CI, pass `--plugin-dir <path to the clone>` instead.
 
@@ -349,6 +350,7 @@ flowchart TD
 | `/autoresearch` | Bare autonomous loop (assumes scope/metric/verify already defined) |
 | `/autoresearch:plan` | Interactive wizard: Goal → Scope → Metric → Verify |
 | `/autoresearch:security` | Autonomous security audit (STRIDE + OWASP Top 10 + red-team personas) |
+| `/autoresearch-security` | The same audit under another name. Needs the copy step from the [install section](#1-install-global-skill) |
 
 Add `--iterations N` for bounded runs:
 

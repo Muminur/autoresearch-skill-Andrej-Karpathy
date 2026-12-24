@@ -78,7 +78,7 @@ Load: `references/security-workflow.md` for full protocol.
 - Tracks OWASP Top 10 + STRIDE coverage, prints coverage summary every 5 iterations
 - Composite metric: `(owasp_tested/10)*50 + (stride_tested/6)*30 + min(findings, 20)` — higher is better
 - Creates `security/{YYMMDD}-{HHMM}-{audit-slug}/` folder with structured reports:
-  `overview.md`, `threat-model.md`, `attack-surface-map.md`, `findings.md`, `owasp-coverage.md`, `dependency-audit.md`, `recommendations.md`, `security-audit-results.tsv`
+  `overview.md`, `threat-model.md`, `attack-surface-map.md`, `findings.md`, `owasp-coverage.md`, `dependency-audit.md`, `recommendations.md`, `security-audit-results.tsv`, and `gate-result.txt` with `--fail-on`
 
 **Flags:**
 
@@ -86,6 +86,7 @@ Load: `references/security-workflow.md` for full protocol.
 |------|---------|
 | `--iterations N` | Bounded mode — run exactly N audit iterations, then report and stop |
 | `--diff` | Delta mode — only audit files changed since last audit |
+| `--input DIR` | For CI — read the changed files and `npm audit` output that an earlier step wrote to DIR, instead of running commands |
 | `--fix` | After audit, auto-fix confirmed Critical/High findings using autoresearch loop |
 | `--fail-on {severity}` | Write `gate-result.txt` with PASSED or FAILED for the threshold (a CI step reads it and sets the exit code) |
 
