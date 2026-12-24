@@ -1,7 +1,7 @@
 ---
 description: Autonomous security audit with a STRIDE threat model, OWASP Top 10 sweep and red-team personas. Use when the user says "security audit", "threat model", "OWASP", "STRIDE", "find vulnerabilities" or "red-team".
 argument-hint: "[--iterations N] [--diff] [--fix] [--fail-on critical|high|medium]"
-allowed-tools: Read(${CLAUDE_PLUGIN_ROOT}/references/**)
+allowed-tools: Read(${CLAUDE_PLUGIN_ROOT}/references/**), Read(/${CLAUDE_PLUGIN_ROOT}/references/**)
 ---
 
 # /autoresearch:security

@@ -1,7 +1,7 @@
 ---
 description: Interactive wizard that turns a goal into a validated autoresearch configuration (Scope, Metric, Direction, Verify). Use when the user says "help me set up autoresearch", "plan an autoresearch run" or "what should my metric be".
 argument-hint: "[goal]"
-allowed-tools: Read(${CLAUDE_PLUGIN_ROOT}/references/**)
+allowed-tools: Read(${CLAUDE_PLUGIN_ROOT}/references/**), Read(/${CLAUDE_PLUGIN_ROOT}/references/**)
 ---
 
 # /autoresearch:plan
