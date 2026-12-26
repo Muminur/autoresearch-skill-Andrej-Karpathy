@@ -115,7 +115,7 @@ commit    metric     avg_latency_ms  status      description
 
 ### Update
 
-Run `git pull` in `~/.claude/skills/autoresearch`, repeat the copy step from [Install](#install) and start a new session. Without the copy step, everything except `/autoresearch-security` works.
+Run `git pull` in `~/.claude/skills/autoresearch`, repeat the copy step from [Install](#install) and start a new session. Without the copy step, everything except `/autoresearch-security` works. The [changelog](./CHANGELOG.md) lists what changed in each version.
 
 ## Commands
 
@@ -461,6 +461,7 @@ Then prompt the assistant: *"Apply the autoresearch skill to reduce p95 to 200ms
 autoresearch/
 ├── SKILL.md                             # Entry point read by Claude Code
 ├── README.md                            # This file
+├── CHANGELOG.md                         # What changed in each version
 ├── LICENSE                              # MIT
 ├── assets/                              # Images of this README, light and dark
 ├── .claude-plugin/plugin.json           # Makes Claude Code register the subcommands
