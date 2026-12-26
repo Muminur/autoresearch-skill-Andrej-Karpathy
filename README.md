@@ -1,6 +1,11 @@
 <div align="center">
 
-# Autoresearch Skill
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <img src="./assets/banner-light.svg" width="860" alt="Autoresearch Skill for Claude Code. Changes that improve the metric are kept and the others discarded, until the goal is met.">
+</picture>
+</p>
 
 A Claude Code skill that turns a plain-language goal into an autonomous loop of measured, reversible changes.
 
@@ -34,6 +39,13 @@ You state a goal:
 ```
 /autoresearch reduce API p95 latency to 200ms
 ```
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg">
+  <img src="./assets/overview-light.svg" width="860" alt="Overview: the goal is read from one sentence, five phases from A to E set up the measurement once, and then the loop makes one change, commits it, measures the metric and runs the existing tests. It keeps the change if the metric improved and no test broke, and discards it otherwise.">
+</picture>
+</p>
 
 The skill then:
 
@@ -103,7 +115,7 @@ commit    metric     avg_latency_ms  status      description
 
 ### Update
 
-Run `git pull` in `~/.claude/skills/autoresearch`, repeat the copy step from [Install](#install) and start a new session. Without the copy step, everything except `/autoresearch-security` works.
+Run `git pull` in `~/.claude/skills/autoresearch`, repeat the copy step from [Install](#install) and start a new session. Without the copy step, everything except `/autoresearch-security` works. The [changelog](./CHANGELOG.md) lists what changed in each version.
 
 ## Commands
 
@@ -267,6 +279,13 @@ Full protocol: [`references/benchmark-harness.md`](./references/benchmark-harnes
 ## Case study
 
 Measured in another project, a WhatsApp signal trader on the Binance testnet. The goal was an average latency below 500 ms.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/case-study-dark.svg">
+  <img src="./assets/case-study-light.svg" width="860" alt="Bar chart of the average latency: 2008.9 ms at the baseline, then 646.4 ms, 592.1 ms and 488.8 ms after iterations 1 to 3. The last bar is below the 500 ms target.">
+</picture>
+</p>
 
 | Iteration | Change | Average latency | Reliability | Status |
 |-----------|--------|----------------:|:-----------:|:------:|
@@ -442,7 +461,9 @@ Then prompt the assistant: *"Apply the autoresearch skill to reduce p95 to 200ms
 autoresearch/
 ├── SKILL.md                             # Entry point read by Claude Code
 ├── README.md                            # This file
+├── CHANGELOG.md                         # What changed in each version
 ├── LICENSE                              # MIT
+├── assets/                              # Images of this README, light and dark
 ├── .claude-plugin/plugin.json           # Makes Claude Code register the subcommands
 ├── skills/
 │   ├── plan/SKILL.md                    # /autoresearch:plan command

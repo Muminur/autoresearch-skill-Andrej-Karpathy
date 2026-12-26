@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="t">
+<title id="t">Overview: a goal is set up once in five phases, then the loop makes one change at a time until the target is met</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#f0f6fc}.m{fill:#9198a1}.c{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}.b{font-weight:600}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#9198a1"/></marker></defs>
+<g fill="#151b23" stroke="#3d444d"><rect x=".5" y=".5" width="190" height="329" rx="12"/><rect x="230.5" y=".5" width="250" height="329" rx="12"/><rect x="520.5" y=".5" width="339" height="329" rx="12"/></g>
+<g stroke="#9198a1" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M194 165h32"/><path d="M484 165h32"/></g>
+<g font-size="19" class="b"><text x="22" y="38">Goal</text><text x="252" y="38">Set up once</text><text x="542" y="38">Repeat</text></g>
+<g font-size="16"><text x="22" y="82">Metric</text><text x="22" y="122">Direction</text><text x="22" y="162">Target</text><text x="22" y="202">Scope</text><text x="22" y="242" class="m">and three more,</text><text x="22" y="264" class="m">read from one</text><text x="22" y="286" class="m">sentence</text></g>
+<circle cx="265" cy="76" r="13" fill="#0d1117" stroke="#3d444d"/><text x="265" y="81" font-size="14" class="b" text-anchor="middle">A</text><text x="290" y="82" font-size="16">Collect real data</text>
+<circle cx="265" cy="126" r="13" fill="#0d1117" stroke="#3d444d"/><text x="265" y="131" font-size="14" class="b" text-anchor="middle">B</text><text x="290" y="132" font-size="16">Build the harness</text>
+<circle cx="265" cy="176" r="13" fill="#0d1117" stroke="#3d444d"/><text x="265" y="181" font-size="14" class="b" text-anchor="middle">C</text><text x="290" y="182" font-size="16">Record a baseline</text>
+<circle cx="265" cy="226" r="13" fill="#0d1117" stroke="#3d444d"/><text x="265" y="231" font-size="14" class="b" text-anchor="middle">D</text><text x="290" y="232" font-size="16">Count passing tests</text>
+<circle cx="265" cy="276" r="13" fill="#0d1117" stroke="#3d444d"/><text x="265" y="281" font-size="14" class="b" text-anchor="middle">E</text><text x="290" y="282" font-size="16">Read the hot path</text>
+<circle cx="555" cy="76" r="13" fill="#4493f8"/><text x="555" y="81" font-size="14" class="b" text-anchor="middle" style="fill:#0d1117">1</text><text x="580" y="82" font-size="16">Make one change</text>
+<circle cx="555" cy="118" r="13" fill="#4493f8"/><text x="555" y="123" font-size="14" class="b" text-anchor="middle" style="fill:#0d1117">2</text><text x="580" y="124" font-size="16">Commit it</text>
+<circle cx="555" cy="160" r="13" fill="#4493f8"/><text x="555" y="165" font-size="14" class="b" text-anchor="middle" style="fill:#0d1117">3</text><text x="580" y="166" font-size="16">Measure the metric</text>
+<circle cx="555" cy="202" r="13" fill="#4493f8"/><text x="555" y="207" font-size="14" class="b" text-anchor="middle" style="fill:#0d1117">4</text><text x="580" y="208" font-size="16">Run the existing tests</text>
+<g fill="#0d1117" stroke-width="1.5"><rect x="542" y="246" width="132" height="62" rx="8" stroke="#3fb950"/><rect x="686" y="246" width="132" height="62" rx="8" stroke="#f85149"/></g>
+<g font-size="16" text-anchor="middle"><text x="608" y="272" class="b">Keep</text><text x="752" y="272" class="b">Discard</text><text x="608" y="294" font-size="14" class="m">if it improved</text><text x="752" y="294" font-size="14" class="m">otherwise</text></g>
+<path d="M822 277h16V76H730" fill="none" stroke="#9198a1" stroke-width="2" marker-end="url(#a)"/>
+</svg>

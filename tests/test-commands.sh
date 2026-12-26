@@ -71,6 +71,15 @@ no_expressions_in_run() { # ${{ }} inside a script would let a value become code
   [ -s "$work/runs" ] && ! grep -qF '${{' "$work/runs"
 }
 
+readme_images() { # the local images that the README shows, one path per line
+  text README.md | grep -oE 'src(set)?="[^"]+|!\[[^]]*\]\([^) ]+' | sed 's/.*["(]//; s/^\.\///' |
+    grep -vE '^[a-z]+:' | sort -u
+}
+
+readme_shows() {
+  readme_images | grep -qxF -e "$1"
+}
+
 not_in_docs() { # not_in_docs <reason> <extended regex> [file]
   local hits
   if hits=$(git grep -nE -e "$2" -- "${3:-*.md}"); then
@@ -85,9 +94,13 @@ static_checks() {
   local file name flag
   for file in SKILL.md README.md .claude-plugin/plugin.json skills/security/SKILL.md \
     skills/plan/SKILL.md aliases/autoresearch-security/SKILL.md references/security-workflow.md \
-    references/plan-workflow.md tests/test-commands.sh .github/workflows/ci.yml; do
+    references/plan-workflow.md tests/test-commands.sh .github/workflows/ci.yml $(readme_images); do
     check "$file exists" test -f "$file"
     check "$file is tracked" git ls-files --error-unmatch "$file"
+  done
+  check 'README shows local images' [ -n "$(readme_images)" ]
+  for file in $(readme_images | grep -e '-light\.'); do
+    check "README shows ${file/-light./-dark.} for the dark theme" readme_shows "${file/-light./-dark.}"
   done
   check 'plugin.json name is autoresearch' grep -qE '"name": *"autoresearch"' .claude-plugin/plugin.json
   check 'version is equal in plugin.json, SKILL.md and the README badge' same_version

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 262" width="860" height="262" role="img" aria-labelledby="t">
+<title id="t">Case study: average latency fell from 2008.9 ms to 488.8 ms in three iterations, below the 500 ms target</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#1f2328}.m{fill:#59636e}.c{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}.b{font-weight:600}</style>
+<text x="0" y="22" font-size="18" class="b">Average latency after each iteration</text>
+<text x="0" y="80" font-size="16">Baseline</text><path d="M220 62h498.2q4 0 4 4v16q0 4-4 4h-498.2z" fill="#0969da"/><text x="732.2" y="80" font-size="16" class="b">2008.9 ms</text>
+<text x="0" y="122" font-size="16">1  Parallel exit orders</text><path d="M220 104h157.6q4 0 4 4v16q0 4-4 4h-157.6z" fill="#0969da"/><text x="391.6" y="122" font-size="16" class="b">646.4 ms</text>
+<text x="0" y="164" font-size="16">2  Account cache</text><path d="M220 146h144q4 0 4 4v16q0 4-4 4h-144z" fill="#0969da"/><text x="378" y="164" font-size="16" class="b">592.1 ms</text>
+<text x="0" y="206" font-size="16">3  Warm connections</text><path d="M220 188h118.2q4 0 4 4v16q0 4-4 4h-118.2z" fill="#0969da"/><text x="358.2" y="206" font-size="16" class="b">488.8 ms</text>
+<path d="M220 52V228" stroke="#d1d9e0" stroke-width="1"/><path d="M345 52V228" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="345" y="250" font-size="15" text-anchor="middle" class="m">target 500 ms</text>
+</svg>
