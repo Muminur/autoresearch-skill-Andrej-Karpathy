@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" height="230" role="img" aria-labelledby="t">
+<title id="t">Autoresearch Skill for Claude Code</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#1f2328}.m{fill:#59636e}.c{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}.b{font-weight:600}</style>
+<rect x=".5" y=".5" width="859" height="229" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="40" y="100" font-size="46" font-weight="700" letter-spacing="-1">Autoresearch</text>
+<text x="42" y="133" font-size="19" class="m">A skill for Claude Code</text>
+<text x="42" y="178" font-size="14" class="c">/autoresearch &lt;goal&gt;</text>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path d="M440 100H790" stroke="#0969da"/>
+<path d="M440 100c26 0 24 56 50 56M640 100c26 0 24 56 50 56" stroke="#59636e" stroke-dasharray="1 7"/></g>
+<g fill="#f6f8fa" stroke="#0969da" stroke-width="3"><circle cx="440" cy="100" r="9"/></g>
+<g fill="#0969da"><circle cx="540" cy="100" r="9"/><circle cx="640" cy="100" r="9"/></g>
+<circle cx="790" cy="100" r="16" fill="#1a7f37"/><path d="M783 100l5 5 9-10" fill="none" stroke="#f6f8fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#cf222e" stroke-width="3" stroke-linecap="round"><path d="M494 150l12 12M506 150l-12 12M694 150l12 12M706 150l-12 12"/></g>
+<g font-size="15" text-anchor="middle"><text x="440" y="76">baseline</text><text x="540" y="76">keep</text><text x="640" y="76">keep</text><text x="790" y="70" class="b">goal met</text>
+<text x="500" y="187" class="m">discard</text><text x="700" y="187" class="m">discard</text></g>
+</svg>
