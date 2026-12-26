@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Claude Code
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.358
+          claude --version
+
+      - name: Lint the test
+        run: |
+          bash -n tests/test-commands.sh
+          shellcheck tests/test-commands.sh
+
+      - name: Test the commands
+        run: bash tests/test-commands.sh

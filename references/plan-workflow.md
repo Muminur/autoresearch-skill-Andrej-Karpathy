@@ -183,7 +183,7 @@ AskUserQuestion:
 ```
 
 If "Launch now — unlimited": invoke `/autoresearch` with the configuration.
-If "Launch now — bounded": ask for iteration count, then invoke `/loop N /autoresearch`.
+If "Launch now — bounded": ask for iteration count, then invoke `/autoresearch --iterations N` with the configuration.
 If "Copy config only": output the ready-to-paste command block and stop.
 
 ## Metric Suggestion Database
